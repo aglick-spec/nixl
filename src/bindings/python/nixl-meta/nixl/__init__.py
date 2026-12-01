@@ -112,7 +112,15 @@ def _load_cuda_backend() -> str:
     raise ImportError("No NIXL backend found (tried nixl_cu13, nixl_rocm)")
 
 
-_pkg = sys.modules[_load_cuda_backend()]
+try:
+    _pkg = sys.modules[_load_cuda_backend()]
+except ImportError:
+    warnings.warn(
+        "HINT: for NIXL installation help, see "
+        "https://github.com/ai-dynamo/nixl/blob/main/README.md",
+        RuntimeWarning,
+    )
+    raise
 
 submodules = ["_bindings", "_utils", "logging", "_api"]
 for sub_name in submodules:

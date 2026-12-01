@@ -31,6 +31,11 @@ if TYPE_CHECKING:
 # Get logger using centralized configuration
 logger = get_logger(__name__)
 
+_INSTALL_HINT = (
+    "for NIXL installation help, see "
+    "https://github.com/ai-dynamo/nixl/blob/main/README.md"
+)
+
 
 def _is_torch_tensor(obj: object) -> bool:
     """Return True if obj is a torch.Tensor and torch is already imported.
@@ -261,6 +266,7 @@ class nixl_agent:
         self.plugin_list = self.agent.getAvailPlugins()
         if len(self.plugin_list) == 0:
             logger.error("No plugins available, cannot start transfers!")
+            logger.info("HINT: %s", _INSTALL_HINT)
             raise RuntimeError("No plugins available for NIXL, cannot start transfers!")
 
         self.plugin_b_options: dict[str, dict[str, str]] = {}
@@ -275,6 +281,7 @@ class nixl_agent:
                     "Skipping backend registration %s due to the missing plugin.",
                     bknd,
                 )
+                logger.info("HINT: %s", _INSTALL_HINT)
             else:
                 # TODO: improve population of init from nixl_conf
                 init: dict[str, str] = {}
